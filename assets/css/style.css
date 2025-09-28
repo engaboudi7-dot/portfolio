@@ -1,0 +1,125 @@
+:root{
+  --deep:#0b3b52;         /* تعريف متغير لوني غامق يُستخدم في الخلفيات أو النصوص */
+  --mid:#184e77;          /* تعريف متغير لوني متوسط الغمق */
+  --accent:#f7b801;       /* تعريف لون تمييز أو زر (accent color) */
+  --surface:#f6f7f9;      /* لون الخلفية العام للصفحة */
+  --card:#ffffff;          /* لون خلفية البطاقات أو الصناديق */
+  --ink:#0f172a;           /* لون النص الأساسي */
+  --muted:#64748b;         /* لون النص الثانوي أو الخافت */
+  --radius:1.25rem;        /* نصف قطر الزوايا (لتدوير الزوايا) */
+}
+
+*{
+  box-sizing:border-box;   /* يجعل حساب الأبعاد يشمل الحشو والحدود، لتسهيل التحكم في الحجم */
+}
+
+body{
+  font-family:'Noto Kufi Arabic','Noto Sans Arabic',system-ui,Arial,sans-serif; /* نوع الخط للصفحة */
+  background:var(--surface);   /* خلفية الصفحة باستخدام المتغير surface */
+  color:var(--ink);            /* لون النص باستخدام المتغير ink */
+  line-height:1.8;             /* ارتفاع السطر للنصوص لتسهيل القراءة */
+}
+
+a{
+  text-decoration:none;        /* إزالة التسطير تحت الروابط */
+}
+
+.footer-gradient{
+  background:linear-gradient(45deg,var(--deep),var(--mid)); /* تدرج لوني للخلفية من deep إلى mid بزاوية 45° */
+}
+
+.btn-accent{
+  background:var(--accent);    /* لون خلفية الزر */
+  color:#1f2937;               /* لون نص الزر */
+  border:none;                 /* إزالة الحدود الافتراضية */
+  border-radius:.75rem;        /* تدوير زوايا الزر */
+  padding:.65rem 1.1rem;       /* الحشو الداخلي للزر (ارتفاع × عرض) */
+  font-weight:600;             /* سمك الخط داخل الزر */
+}
+
+.btn-accent:hover{
+  filter:brightness(.95);      /* عند المرور على الزر، يقل الإضاءة قليلاً لإظهار تأثير hover */
+}
+
+.shell{
+  background:#fff;             /* خلفية بيضاء للصندوق */
+  border-radius:2rem;          /* تدوير زوايا الصندوق */
+  box-shadow:0 20px 60px rgba(2,8,23,.15); /* ظل للصندوق */
+  overflow:hidden;             /* يمنع المحتوى من الخروج خارج الصندوق */
+}
+
+.hero{
+  background:linear-gradient(
+    to bottom, 
+    rgba(11,59,82,.85), 
+    rgba(11,59,82,.85)
+  ), url('https://picsum.photos/id/1018/1600/600') center/cover no-repeat; 
+  /* خلفية تحتوي على صورة + تدرج غامق فوقها */
+  color:#fff;                  /* لون النص أبيض */
+}
+
+.hero h1{
+  font-weight:800;             /* سمك خط العنوان كبير */
+}
+
+.hero .lead{
+  opacity:.95;                 /* تقليل شدة النص قليلاً */
+}
+
+.service-card{
+  background:var(--card);      /* خلفية البطاقة بيضاء */
+  border:1px solid #e2e8f0;    /* حدود فاتحة للبطاقة */
+  border-radius:1rem;          /* تدوير زوايا البطاقة */
+  box-shadow:0 8px 30px rgba(2,8,23,.06); /* ظل خفيف للبطاقة */
+  overflow:hidden;             /* منع المحتوى من الخروج خارج البطاقة */
+}
+
+.service-card img{
+  width:100%;                  /* عرض الصورة كامل البطاقة */
+  height:180px;                /* ارتفاع الصورة ثابت */
+  object-fit:cover;            /* تغطية الصورة للعنصر مع قص الزائد */
+}
+
+.service-card .title{
+  font-weight:800;             /* سمك عنوان البطاقة */
+  color:var(--deep);           /* لون العنوان */
+}
+
+.service-card .small{
+  color:var(--muted);          /* نص صغير بلون خافت */
+}
+
+.grid-3{
+  display:grid;                /* جعل العنصر شبكة */
+  grid-template-columns:repeat(3,1fr); /* 3 أعمدة متساوية */
+  gap:1.25rem;                 /* المسافة بين العناصر */
+}
+
+@media (max-width: 992px){
+  .grid-3{
+    grid-template-columns:repeat(2,1fr); /* عند الشاشات المتوسطة تصبح 2 عمود */
+  }
+}
+
+@media (max-width: 640px){
+  .grid-3{
+    grid-template-columns:1fr; /* عند الشاشات الصغيرة تصبح عمود واحد */
+  }
+}
+
+.flex-demo{
+  display:flex;                /* استخدام flexbox */
+  flex-wrap:wrap;              /* السماح بالانتقال للسطر التالي إذا انتهى المكان */
+  gap:.5rem                     /* المسافة بين العناصر */
+}
+
+#liveToast{
+  min-width:260px;             /* الحد الأدنى لعرض عنصر الإشعار */
+}
+
+.aside-note{
+  background:#fff7e6;          /* خلفية صفراء فاتحة */
+  border:1px dashed #f7b801;   /* حدود منقطة صفراء */
+  border-radius:1rem;           /* تدوير الزوايا */
+  padding:1rem;                 /* الحشو الداخلي */
+}
